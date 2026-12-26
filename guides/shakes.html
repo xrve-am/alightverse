@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DLF916RGK4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DLF916RGK4');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1692408143143584"
+       crossorigin="anonymous"></script>
+  <title>How to make a shake that feels heavy | Alightverse</title>
+  <meta name="description" content="What frequency and magnitude do in an Alight Motion shake, starting values to try, and why black edges appear." />
+  <link rel="canonical" href="https://alightverse.net/guides/shakes.html" />
+  <link rel="stylesheet" href="/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to make a shake that feels heavy", "description": "What frequency and magnitude do in an Alight Motion shake, starting values to try, and why black edges appear.", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "Xrve", "url": "https://youtube.com/@xrve"}, "mainEntityOfPage": "https://alightverse.net/guides/shakes.html"}</script>
+</head>
+
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="header">
+    <div class="header__inner">
+      <a class="brand" href="/">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__title">Alightverse</span>
+      </a>
+      <nav class="nav" aria-label="Main"><a href="/">Packs</a><a href="/guides/" aria-current="page">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+    </div>
+  </header>
+
+  <main class="main" id="content">
+    <article class="prose">
+      <p class="crumb"><a href="/guides/">Guides</a> / Shakes</p>
+      <h1>How to make a shake that feels heavy</h1>
+      <p class="byline">By Xrve. Updated 26 December 2026.</p>
+<p>A shake feels heavy when it does three things: it starts at full strength on the cut, it fades fast, and it is blurred. Leave one out and it looks like a wobbly camera.</p>
+<figure class="fig"><svg viewBox="0 0 640 240" role="img" aria-label="A shake that is large at the start and fades to nothing"><line x1="20" y1="110" x2="620" y2="110" class="ax"/><path d="M20 110L40 25L65 185L92 45L120 165L148 65L178 147L208 82L240 132L272 95L306 121L340 103L376 114L620 110" class="ln"/><text x="30" y="228">Cut</text><text x="350" y="228">Shake has faded out</text></svg><figcaption>A shake that hits hard on the cut and then dies away. A shake that stays the same size looks like a mistake.</figcaption></figure>
+<h2>The settings that matter</h2>
+<ul><li><b>Magnitude</b> is how far the picture moves. Bigger is stronger.</li><li><b>Frequency</b> is how often it moves each second. Low feels like floating. High feels like an impact.</li><li><b>Angle</b> is the direction. An up and down shake feels like a stomp. A sideways shake feels like a punch.</li></ul>
+<h2>Starting values for Auto-Shake</h2>
+<p>These are for a 1080 pixel wide project. Treat them as a starting point and trust your eyes over the numbers.</p>
+<div class="tablewrap"><table><tr><th>Feel</th><th>Frequency</th><th>Magnitude on the cut</th><th>Fades to 0 in</th></tr><tr><td>Slow float</td><td>2 to 3</td><td>20 to 40</td><td>Does not need to fade</td></tr><tr><td>Normal hit</td><td>8 to 12</td><td>60 to 90</td><td>About 0.4 seconds</td></tr><tr><td>Hard hit</td><td>16</td><td>100 to 160</td><td>0.4 to 0.5 seconds</td></tr></table></div>
+<h2>Build one from zero</h2>
+<ol><li>Cut your clip on the beat and select the part after the cut.</li><li>Add <b>Tiles</b> and turn on <b>Mirror</b>. This fills the space at the edges when the picture moves.</li><li>Add <b>Auto-Shake</b>. On the first frame, set a keyframe with a high magnitude.</li><li>Move about 0.4 seconds forward and set the magnitude to 0.</li><li>Change the curve between the two keyframes to an ease out, so most of the shake is gone early.</li><li>Add <b>Motion Blur</b> and play it back.</li></ol>
+<h2>Two shakes are better than one</h2>
+<p>One shake can look regular, like a machine. Add a second one with another angle and let it fade a little later. The first gives you the hit and the second gives you the rumble after it.</p>
+<h2>Problems and fixes</h2>
+<ul><li><b>Black edges:</b> the picture moves further than its border. Put Tiles with Mirror on before the shake, or scale the clip up a little.</li><li><b>Streaks at the edge:</b> <a href="https://guide.alightmotion.com/effects/tiles" rel="noopener">Alight Motion's guide to Tiles</a> says this happens when the layer reaches past the screen before Tiles is added. Make the layer fit the screen first.</li><li><b>It hurts to watch:</b> lower the frequency before the magnitude. Also leave a few cuts with no shake at all, so the strong ones stand out.</li><li><b>It feels late:</b> the first keyframe has to be on the first frame after the cut, not one or two frames in.</li></ul>
+<p>Strong shaking and flashing can be unpleasant or unsafe for some viewers. Put a warning on edits that have a lot of it.</p>
+<p class="next">Next: <a href="/guides/transitions.html">smooth transitions</a>.</p>
+    </article>
+    <section class="more" aria-label="More guides"><h2>More guides</h2><ul><li><a href="/guides/transitions.html">How to make transitions smooth</a></li><li><a href="/guides/color-correction.html">How to use a CC without ruining your clip</a></li><li><a href="/guides/lag-and-export.html">How to fix lag and failed exports</a></li></ul></section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__links"><a href="/">Packs</a><a href="/guides/">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="https://youtube.com/@xrve" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/V5NcWhvugY" target="_blank" rel="noopener">Discord</a></p>
+    <p>© 2026 Alightverse. Not made or endorsed by Alight Motion.</p>
+  </footer>
+</body>
+</html>
