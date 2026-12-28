@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alightverse.net/sitemap.xml

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DLF916RGK4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DLF916RGK4');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1692408143143584"
+       crossorigin="anonymous"></script>
+  <title>How to make transitions smooth | Alightverse</title>
+  <meta name="description" content="Why a transition looks cheap or smooth, how to time the build-up, cut and landing, and three transitions to build in Alight Motion." />
+  <link rel="canonical" href="https://alightverse.net/guides/transitions.html" />
+  <link rel="stylesheet" href="/style.css" />
+  <meta name="theme-color" content="#0b0c0c" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="How to make transitions smooth | Alightverse" />
+  <meta property="og:description" content="Why a transition looks cheap or smooth, how to time the build-up, cut and landing, and three transitions to build in Alight Motion." />
+  <meta property="og:image" content="https://alightverse.net/share.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to make transitions smooth", "description": "Why a transition looks cheap or smooth, how to time the build-up, cut and landing, and three transitions to build in Alight Motion.", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Xrve", "url": "https://youtube.com/@xrve"}, "mainEntityOfPage": "https://alightverse.net/guides/transitions.html"}</script>
+</head>
+
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="header">
+    <a class="brand" href="/">Alightverse</a>
+    <nav class="nav" aria-label="Main"><a href="/">Packs</a><a href="/guides/" aria-current="page">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+  </header>
+
+  <main class="paper" id="content">
+    <img class="banner" src="/scenes/transitions.webp" width="1600" height="900" alt="" />
+    <article class="prose">
+      <p class="crumb"><a href="/guides/">Guides</a> / Transitions</p>
+      <h1>How to make transitions smooth</h1>
+      <p class="byline">By Xrve. Updated 27 December 2026.</p>
+<p>A smooth transition hides the cut. The picture is moving fastest, and is most blurred, at the exact frame where one clip changes to the next. Your eye follows the movement and misses the change.</p>
+<figure class="fig"><svg viewBox="0 0 640 240" role="img" aria-label="Graph of a hit: slow build-up, cut at the peak, fast landing, slow rest"><line x1="20" y1="200" x2="620" y2="200" class="ax"/><line x1="230" y1="20" x2="230" y2="210" class="cut"/><path d="M20 195C150 195 215 170 230 40C240 160 290 188 400 192L620 186" class="ln"/><text x="60" y="228">Build-up</text><text x="212" y="228">Cut</text><text x="290" y="228">Landing</text><text x="500" y="228">Rest</text></svg><figcaption>How strong the movement, blur and brightness are over time. The cut sits on the peak.</figcaption></figure>
+<h2>The four parts</h2>
+<div class="tablewrap"><table><tr><th>Part</th><th>Length</th><th>What happens</th></tr><tr><td>Build-up</td><td>0.1 to 0.3 seconds</td><td>The first clip speeds up</td></tr><tr><td>Cut</td><td>1 frame</td><td>Fastest, most blurred, brightest</td></tr><tr><td>Landing</td><td>0.35 to 0.5 seconds</td><td>The second clip slows down into place</td></tr><tr><td>Rest</td><td>Until the next one</td><td>A very slow zoom, so it never freezes</td></tr></table></div>
+<p>The landing is longer than the build-up. If both have the same length, the transition feels slow.</p>
+<h2>Curves do most of the work</h2>
+<figure class="fig"><svg viewBox="0 0 640 240" role="img" aria-label="Three easing curves: linear, ease in, ease out"><g><path d="M30 190L180 40" class="ln"/><text x="75" y="222">Linear</text></g><g><path d="M240 190C340 190 385 170 390 40" class="ln"/><text x="285" y="222">Ease in</text></g><g><path d="M450 190C455 60 500 40 600 40" class="ln"/><text x="492" y="222">Ease out</text></g></svg><figcaption>Time runs left to right, movement runs upwards. The steeper the line, the faster the layer moves.</figcaption></figure>
+<p>With a linear curve the layer moves at one speed and stops dead. Use a strong <b>ease in</b> on the first clip, so it starts slowly and shoots away. Use a strong <b>ease out</b> on the second clip, so it flies in and settles. In the app, put the playhead between two keyframes and open the curve editor. The <a href="https://support.alightmotion.com/hc/en-us/articles/10536934703889-Animation-Easing-Curves" rel="noopener">official page on easing curves</a> explains each type.</p>
+<h2>Three to build</h2>
+<h3>Zoom through</h3>
+<ol><li>First clip: scale from 100% to about 175% in the last 0.2 seconds, ease in.</li><li>Second clip: scale from about 50% to 100% in the first 0.4 seconds, ease out.</li><li>Put Tiles with Mirror on the second clip, because it starts smaller than the screen.</li><li>Add Motion Blur to both.</li></ol>
+<h3>Slide</h3>
+<ol><li>First clip: move it off to the left in the last 0.2 seconds, ease in.</li><li>Second clip: start it on the right and bring it to the middle, ease out.</li><li>Both have to move in the <b>same direction</b>. This is the most common mistake.</li><li>Use Tiles with Mirror on both clips so there is no gap between them.</li></ol>
+<h3>Flash</h3>
+<ol><li>Add <b>Exposure / Gamma</b> to the second clip.</li><li>Set Exposure to about 1.5 on its first frame and back to 0 after 0.4 seconds, ease out.</li><li>Add a small zoom at the same time. A flash with no movement looks empty.</li></ol>
+<h2>If it still looks rough</h2>
+<ul><li><b>Not enough blur.</b> Raise <b>Tune</b> in Motion Blur. 1 is normal and 2 is twice as much.</li><li><b>Too long.</b> Make the build-up shorter before you change anything else.</li><li><b>Off the beat.</b> The cut goes on the beat, not the start of the build-up.</li><li><b>The preview stutters.</b> It may be the phone and not your edit. Export a few seconds and look again. See <a href="/guides/lag-and-export.html">lag and export problems</a>.</li></ul>
+    </article>
+    <section class="more" aria-label="More guides"><h2>More guides</h2><ul><li><a href="/guides/color-correction.html">How to use a CC without ruining your clip</a></li><li><a href="/guides/lag-and-export.html">How to fix lag and failed exports</a></li><li><a href="/guides/import-packs.html">How to import a pack into Alight Motion</a></li></ul></section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__links"><a href="/">Packs</a><a href="/guides/">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="https://youtube.com/@xrve" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/V5NcWhvugY" target="_blank" rel="noopener">Discord</a></p>
+    <p>© 2026 Alightverse. Not made or endorsed by Alight Motion.</p>
+  </footer>
+</body>
+</html>

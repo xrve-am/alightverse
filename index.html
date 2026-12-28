@@ -4,320 +4,219 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DLF916RGK4"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-DLF916RGK4');
-</script>
-  
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1692408143143584"
-     crossorigin="anonymous"></script>
-  
-  <title>Alightverse</title>
-  <meta name="description" content="Alightverse — free Alight Motion packs with XML + QR." />
-  <link rel="stylesheet" href="style.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DLF916RGK4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DLF916RGK4');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1692408143143584"
+       crossorigin="anonymous"></script>
+  <title>Alightverse: free Alight Motion packs and guides</title>
+  <meta name="description" content="Free Alight Motion packs with XML and QR: shakes, transitions, text and effects. See what each one does, then get the files." />
+  <link rel="canonical" href="https://alightverse.net/" />
+  <link rel="stylesheet" href="/style.css" />
+  <meta name="theme-color" content="#0b0c0c" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="Alightverse: free Alight Motion packs and guides" />
+  <meta property="og:description" content="Free Alight Motion packs with XML and QR: shakes, transitions, text and effects. See what each one does, then get the files." />
+  <meta property="og:image" content="https://alightverse.net/share.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 
-<body>
+<body class="home">
+  <a class="skip" href="#content">Skip to content</a>
   <header class="header">
-    <div class="header__inner">
-      <div class="brand">
-        <div class="brand__dot" aria-hidden="true"></div>
-        <div>
-          <h1 class="brand__title">Alightverse</h1>
-          <p class="brand__subtitle">Free packs • XML + QR</p>
-        </div>
-      </div>
-
-      <div class="cta">
-        <a class="btn btn--ghost" href="https://youtube.com/@xrve" target="_blank" rel="noopener">YouTube</a>
-        <a class="btn btn--ghost" href="https://discord.gg/V5NcWhvugY" target="_blank" rel="noopener">Discord</a>
-      </div>
-    </div>
-
-    <div class="search">
-      <label class="sr-only" for="searchInput">Search packs</label>
-      <input
-        id="searchInput"
-        class="search__input"
-        type="search"
-        placeholder="Search packs (e.g., watermark, shake, cc, text)…"
-        autocomplete="off"
-      />
-      <button id="clearBtn" class="search__clear" type="button" aria-label="Clear search">✕</button>
-    </div>
-
-    <div class="meta">
-      <span id="countText" class="meta__count">0 packs</span>
-      <span class="meta__hint">Tap Open Pack to get XML + QR</span>
-    </div>
+    <a class="brand" href="/">Alightverse</a>
+    <nav class="nav" aria-label="Main"><a href="/" aria-current="page">Packs</a><a href="/guides/">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
   </header>
 
-  <main class="main">
-    <section class="grid" id="packGrid" aria-live="polite"></section>
+  <main id="content">
+    <section class="view" id="view" aria-label="All packs">
+      <img class="still" id="still" src="/scenes/aggressive-shake-s.webp" alt="" />
+      <canvas class="world" id="world" aria-hidden="true"></canvas>
+      <div class="grain" aria-hidden="true"></div>
 
-    <div id="emptyState" class="empty" hidden>
-      <p class="empty__title">No matches</p>
-      <p class="empty__text">Try a different keyword.</p>
+      <div class="intro" id="intro">
+        <h1>Free Alight Motion packs</h1>
+        <p>All 17 are here. Pick one to see its presets.</p>
+        <label class="sr-only" for="find">Find a pack</label>
+        <input class="find" id="find" type="search" placeholder="Find a pack" autocomplete="off" />
+        <span class="none" id="none" role="status" hidden>No pack matches. Try a shorter word.</span>
+      </div>
+      <div class="wall" id="wallgrid"></div>
+      <div class="screen" id="screen"></div>
+
+        <div class="hud" id="hud">
+          <div class="hud__say" aria-live="polite">
+            <p class="hud__track" id="track">Shakes</p>
+            <h2 id="name">Aggressive Shake</h2>
+            <p class="hud__text" id="text">More than 10 hard shakes for the moment the beat drops.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn--files" id="files" href="https://drive.google.com/drive/folders/1TLkFWNu9jsGxDIkf8bDl8OwdFUAHABge" target="_blank" rel="noopener">Get the files</a>
+            <a class="btn btn--line" id="video" href="https://www.youtube.com/watch?v=bmxd0qR3b5M" target="_blank" rel="noopener">Watch the video</a>
+          </div>
+        </div>
+
+        <div class="editor" id="editor">
+          <div class="transport">
+            <button class="tool" id="wall" type="button">All packs</button>
+            <button class="tool tool--icon" id="prev" type="button" aria-label="Previous pack"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 3V17L6 10ZM4 3H6V17H4Z" /></svg></button>
+            <button class="tool tool--icon" id="play" type="button" aria-label="Play all packs"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="icon" d="M5 3L18 10L5 17Z" /></svg></button>
+            <button class="tool tool--icon" id="next" type="button" aria-label="Next pack"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3V17L14 10ZM14 3H16V17H14Z" /></svg></button>
+            <span class="time" id="time" aria-hidden="true">00:00:00:00</span>
+          </div>
+          <div class="tracks">
+            <div class="names" id="tracknames" aria-hidden="true"></div>
+            <div class="lane"><div class="strip" id="strip"></div><div class="head" id="head" aria-hidden="true"></div></div>
+          </div>
+        </div>
+    </section>
+
+    <div class="paper">
+      <section aria-labelledby="packs">
+        <h2 id="packs">What is in each pack</h2>
+        <p class="note">The pictures show the kind of effect. Open a pack to see the real presets.</p>
+        <!-- To add a pack: copy one <article>. Change the id, name, text and both links.
+             data-kind is the track: shake, text, effect, move or mix. data-fx is the effect: see FX in timeline.js.
+             The pictures are /scenes/<id>.webp, <id>-s.webp and <id>-z.webp. No picture yet? Borrow one with data-scene="ghost-effect". -->
+        <div class="packs">
+        <article class="pack" id="aggressive-shake" data-kind="shake" data-fx="aggressive">
+          <img src="/scenes/aggressive-shake-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Aggressive Shake</h3>
+          <p>More than 10 hard shakes for the moment the beat drops.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1TLkFWNu9jsGxDIkf8bDl8OwdFUAHABge" target="_blank" rel="noopener" aria-label="Get the files: Aggressive Shake">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=bmxd0qR3b5M" target="_blank" rel="noopener" aria-label="Watch the video: Aggressive Shake">Watch the video</a></div>
+        </article>
+        <article class="pack" id="xy-shake" data-kind="shake" data-fx="xy">
+          <img src="/scenes/xy-shake-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>XY Shake</h3>
+          <p>Side to side and up and down shakes in the style of After Effects. Made for anime, football and film edits.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1dPLCu-pGqAVFuVqlIG1tZcJFLZkAW0M9" target="_blank" rel="noopener" aria-label="Get the files: XY Shake">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=2URJJ6s0i_c" target="_blank" rel="noopener" aria-label="Watch the video: XY Shake">Watch the video</a></div>
+        </article>
+        <article class="pack" id="best-shakes" data-kind="shake" data-fx="best">
+          <img src="/scenes/best-shakes-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Best Shakes</h3>
+          <p>Five kinds in one pack: aggressive, smooth, VSP, XY and spam shakes.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1Dmd6mH96gZJAFACF4Ot5kv-LYALXAf2O" target="_blank" rel="noopener" aria-label="Get the files: Best Shakes">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=9Mut2Mt6ahA" target="_blank" rel="noopener" aria-label="Watch the video: Best Shakes">Watch the video</a></div>
+        </article>
+        <article class="pack" id="spam-shake" data-kind="shake" data-fx="spam">
+          <img src="/scenes/spam-shake-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Spam Shake</h3>
+          <p>Fast shakes that keep going, with border presets.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1CE-W3iOgQQesD8DlpYXZlmv9uUciixC7" target="_blank" rel="noopener" aria-label="Get the files: Spam Shake">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=P5eq7cNcct8" target="_blank" rel="noopener" aria-label="Watch the video: Spam Shake">Watch the video</a></div>
+        </article>
+        <article class="pack" id="youth-shake" data-kind="shake" data-fx="youth">
+          <img src="/scenes/youth-shake-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Youth Shake</h3>
+          <p>Youth style shakes. You do not need Alight Motion premium.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1--xg56nCHAdy6_K0hOiy3WfWVlEdWP5g" target="_blank" rel="noopener" aria-label="Get the files: Youth Shake">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=4Fp5Ba47qF0" target="_blank" rel="noopener" aria-label="Watch the video: Youth Shake">Watch the video</a></div>
+        </article>
+        <article class="pack" id="text-effect" data-kind="text" data-fx="glow">
+          <img src="/scenes/text-effect-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Text Effect</h3>
+          <p>Glowing, melting, ring and expanding text, plus text shakes and glitches.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1GSY5JyNFAs3XToskPHHe0rUYH5YLzW1D" target="_blank" rel="noopener" aria-label="Get the files: Text Effect">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=dssvPNByBak" target="_blank" rel="noopener" aria-label="Watch the video: Text Effect">Watch the video</a></div>
+        </article>
+        <article class="pack" id="text-shake" data-kind="text" data-fx="textshake">
+          <img src="/scenes/text-shake-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Text Shake</h3>
+          <p>More than 10 shakes made for words instead of clips.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1DE_7bXtqUzNuGvNcvuCyPgrB3nBDpgdO" target="_blank" rel="noopener" aria-label="Get the files: Text Shake">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=zsBXN9wuIdo" target="_blank" rel="noopener" aria-label="Watch the video: Text Shake">Watch the video</a></div>
+        </article>
+        <article class="pack" id="watermarks" data-kind="text" data-fx="watermark">
+          <img src="/scenes/watermarks-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Watermarks</h3>
+          <p>More than 10 watermarks: 3D, football, YouTube, TikTok and Instagram.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1GZjXx6xfgHQA3_9k_YfG6ntEXh9NC5Go" target="_blank" rel="noopener" aria-label="Get the files: Watermarks">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=6lQDWZxZhFw" target="_blank" rel="noopener" aria-label="Watch the video: Watermarks">Watch the video</a></div>
+        </article>
+        <article class="pack" id="text-animation" data-kind="text" data-fx="rise">
+          <img src="/scenes/text-animation-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Text Animation</h3>
+          <p>Text animations in the style of After Effects.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1LnGxQ25Dww_hWIXktPlHbA-Q57miaBwG" target="_blank" rel="noopener" aria-label="Get the files: Text Animation">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=EP7TeT9msoo" target="_blank" rel="noopener" aria-label="Watch the video: Text Animation">Watch the video</a></div>
+        </article>
+        <article class="pack" id="effect-pack" data-kind="effect" data-fx="burst">
+          <img src="/scenes/effect-pack-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Effect Pack</h3>
+          <p>Glass shatter, screen wipe, VSP glitches, borders, blur and mask overlays.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1EJlHYttt9GAZAetffx2cMcnKhCwP9uA2" target="_blank" rel="noopener" aria-label="Get the files: Effect Pack">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=2S6DSO-VP6o" target="_blank" rel="noopener" aria-label="Watch the video: Effect Pack">Watch the video</a></div>
+        </article>
+        <article class="pack" id="ghost-effect" data-kind="effect" data-fx="ghost">
+          <img src="/scenes/ghost-effect-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Ghost Effect</h3>
+          <p>More than 10 ghost effects.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1U1eurWUfsvWbSBFlA3XN9fUjp8MxeScj" target="_blank" rel="noopener" aria-label="Get the files: Ghost Effect">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=UKtkXAf-XWk" target="_blank" rel="noopener" aria-label="Watch the video: Ghost Effect">Watch the video</a></div>
+        </article>
+        <article class="pack" id="best-effects" data-kind="effect" data-fx="glitch">
+          <img src="/scenes/best-effects-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Best Effects</h3>
+          <p>Glitch, ghost, mask, text and transition effects.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1vVsKvtD4Wr4mob_2K59uAiG6sd4u6Lfp" target="_blank" rel="noopener" aria-label="Get the files: Best Effects">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=p_IFeR-NuRk" target="_blank" rel="noopener" aria-label="Watch the video: Best Effects">Watch the video</a></div>
+        </article>
+        <article class="pack" id="transitions" data-kind="move" data-fx="slide">
+          <img src="/scenes/transitions-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Transition Pack</h3>
+          <p>White bar slides, XY transitions, a split transition and VSP.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1RUGAj8ulXQHD879WVCKyjcDv_1q_Iv5m" target="_blank" rel="noopener" aria-label="Get the files: Transition Pack">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=hR1BqGLnQzg" target="_blank" rel="noopener" aria-label="Watch the video: Transition Pack">Watch the video</a></div>
+        </article>
+        <article class="pack" id="vsp-pack" data-kind="mix" data-fx="vsp">
+          <img src="/scenes/vsp-pack-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>VSP Pack</h3>
+          <p>VSP shakes, glitches and colour corrections.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/16OWNnGvVAP9-sejXNBosX42X72Wsk_3p" target="_blank" rel="noopener" aria-label="Get the files: VSP Pack">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=7BaHX_znDGk" target="_blank" rel="noopener" aria-label="Watch the video: VSP Pack">Watch the video</a></div>
+        </article>
+        <article class="pack" id="10k-mega-pack" data-kind="mix" data-fx="mega">
+          <img src="/scenes/10k-mega-pack-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>10K Mega Pack</h3>
+          <p>The thank-you pack for 10,000 subscribers: shakes, colour corrections, effects, text and transitions.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1cOJ9GVsnbWgnW9nAsQ2ZHA3dC-bQEJKD" target="_blank" rel="noopener" aria-label="Get the files: 10K Mega Pack">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=kGfsiDYNAUU" target="_blank" rel="noopener" aria-label="Watch the video: 10K Mega Pack">Watch the video</a></div>
+        </article>
+        <article class="pack" id="best-edit-pack" data-kind="mix" data-fx="grade">
+          <img src="/scenes/best-edit-pack-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Best Edit Pack</h3>
+          <p>Shakes, colour corrections, effects, text animations, transitions and overlays. You do not need premium.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/12Cf2bJhO1lAmtuQvU948ttRVwPHXEaOc" target="_blank" rel="noopener" aria-label="Get the files: Best Edit Pack">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=R-Oty9aQMl8" target="_blank" rel="noopener" aria-label="Watch the video: Best Edit Pack">Watch the video</a></div>
+        </article>
+        <article class="pack" id="anitok-wis" data-kind="mix" data-fx="anitok">
+          <img src="/scenes/anitok-wis-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>Anitok + WIS</h3>
+          <p>Shakes, effects and text, with colour corrections for anime and manga edits.</p>
+          <div class="pack__links"><a class="files" href="https://drive.google.com/drive/folders/1Ia1Qf9KuaHr96PllpXbkVah9_Jc_F_2W" target="_blank" rel="noopener" aria-label="Get the files: Anitok + WIS">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=pJc96m7_ReY" target="_blank" rel="noopener" aria-label="Watch the video: Anitok + WIS">Watch the video</a></div>
+        </article>
+        </div>
+        <!-- HIDDEN until each pack has its own Drive folder link. Paste the link, then move the block into the list above.
+        <article class="pack" id="ae-text" data-kind="text" data-fx="glow">
+          <img src="/scenes/ae-text-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>AE Text</h3>
+          <p>Text in the style of After Effects, text shakes and text effects.</p>
+          <div class="pack__links"><a class="files" href="PASTE_FOLDER_LINK_HERE" target="_blank" rel="noopener" aria-label="Get the files: AE Text">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=r8XeDvm3U8Y" target="_blank" rel="noopener" aria-label="Watch the video: AE Text">Watch the video</a></div>
+        </article>
+        <article class="pack" id="vsp-shake" data-kind="shake" data-fx="youth">
+          <img src="/scenes/vsp-shake-s.webp" width="480" height="270" alt="" loading="lazy" />
+          <h3>VSP Shake</h3>
+          <p>VSP shakes for hard cuts.</p>
+          <div class="pack__links"><a class="files" href="PASTE_FOLDER_LINK_HERE" target="_blank" rel="noopener" aria-label="Get the files: VSP Shake">Get the files</a><a class="video" href="https://www.youtube.com/watch?v=KaCZ318fbgE" target="_blank" rel="noopener" aria-label="Watch the video: VSP Shake">Watch the video</a></div>
+        </article>
+        -->
+      </section>
+
+      <section class="prose" aria-labelledby="how">
+        <h2 id="how">How to use a pack</h2>
+        <ol><li><b>Get the files.</b> Download the XML, or save the QR code if you are on iPhone.</li><li><b>Import them</b> into Alight Motion. <a href="/guides/import-packs.html">Steps for Android and iPhone</a></li><li><b>Copy the effects</b> to your own clip and fix the timing. <a href="/guides/paste-effects.html">Show me how</a></li></ol>
+      </section>
+
+      <section aria-labelledby="guides"><h2 id="guides">How the effects work</h2><ul class="guides"><li><a href="/guides/import-packs.html"><img src="/scenes/effect-pack-s.webp" width="480" height="270" alt="" loading="lazy" /><b>How to import a pack into Alight Motion</b><span>Open an XML file, a QR code or an Alight link in Alight Motion on Android and iPhone, and fix the most common import problems.</span></a></li><li><a href="/guides/paste-effects.html"><img src="/scenes/best-edit-pack-s.webp" width="480" height="270" alt="" loading="lazy" /><b>How to put preset effects on your own clip</b><span>Copy one effect or a whole stack from a pack to your clip in Alight Motion, use an adjustment layer, and match the timing to your cut.</span></a></li><li><a href="/guides/shakes.html"><img src="/scenes/aggressive-shake-s.webp" width="480" height="270" alt="" loading="lazy" /><b>How to make a shake that feels heavy</b><span>What frequency and magnitude do in an Alight Motion shake, starting values to try, and why black edges appear.</span></a></li><li><a href="/guides/transitions.html"><img src="/scenes/transitions-s.webp" width="480" height="270" alt="" loading="lazy" /><b>How to make transitions smooth</b><span>Why a transition looks cheap or smooth, how to time the build-up, cut and landing, and three transitions to build in Alight Motion.</span></a></li><li><a href="/guides/color-correction.html"><img src="/scenes/anitok-wis-s.webp" width="480" height="270" alt="" loading="lazy" /><b>How to use a CC without ruining your clip</b><span>What the steps in a colour correction do, the order to change them in, and how to keep skin and shadows looking right.</span></a></li><li><a href="/guides/lag-and-export.html"><img src="/scenes/best-effects-s.webp" width="480" height="270" alt="" loading="lazy" /><b>How to fix lag and failed exports</b><span>What to change when Alight Motion stutters in the preview, crashes, or will not finish exporting an edit.</span></a></li></ul></section>
+
+      <section class="prose" aria-labelledby="faq"><h2 id="faq">Questions</h2><h3>Are the packs free?</h3><p>Yes. The files are in a Google Drive folder. You do not have to subscribe or watch an ad.</p><h3>Do they work on iPhone?</h3><p>Use the QR code. iPhones may not open the XML file. The <a href="/guides/import-packs.html">import guide</a> has the steps, and the fix for when the link opens the App Store.</p><h3>Why does a pack look different on my clip?</h3><p>It was tuned for another clip. Change the strength and the timing first. <a href="/guides/paste-effects.html">This guide</a> shows what to check.</p><h3>A pack does not open. What now?</h3><p><a href="/contact.html">Send a message</a> with the name of the pack and your phone.</p></section>
     </div>
+  <script src="/timeline.js"></script>
   </main>
 
   <footer class="footer">
-    <p>© 2025 Alightverse</p>
-    <p>Contact: xrve.am@gmail.com</p>
+    <p class="footer__links"><a href="/">Packs</a><a href="/guides/">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="https://youtube.com/@xrve" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/V5NcWhvugY" target="_blank" rel="noopener">Discord</a></p>
+    <p>© 2026 Alightverse. Not made or endorsed by Alight Motion.</p>
   </footer>
-
-  <script>
-    // =========================
-    // ✅ ONLY EDIT THIS SECTION
-    // =========================
-    // For each pack:
-    // - driveFolder: paste the GOOGLE DRIVE FOLDER LINK that contains BOTH the XML + QR
-    // Example folder link format:
-    // https://drive.google.com/drive/folders/XXXXXXXXXXXXXX?usp=sharing
-    const PACKS = [
-      {
-        id: 1,
-        title: "Alight Motion | Watermark Preset Pack (QR + XML)",
-        keywords: ["watermark", "preset", "qr", "xml"],
-        driveFolder: "https://drive.google.com/drive/folders/1GZjXx6xfgHQA3_9k_YfG6ntEXh9NC5Go?usp=sharing",
-        thumb: "watermark.jpg"
-      },
-      {
-        id: 2,
-        title: "Alight Motion 10K Giveaway Pack (shakes, effects, cc’s) + more",
-        keywords: ["10k", "giveaway", "shakes", "effects", "cc"],
-        driveFolder: "https://drive.google.com/drive/folders/1cOJ9GVsnbWgnW9nAsQ2ZHA3dC-bQEJKD?usp=sharing",
-        thumb: "10k.jpg"
-      },
-      {
-        id: 3,
-        title: "BEST EDITING PACK ON ALIGHT MOTION (shakes, effects, ccs, transitions, text, overlays)",
-        keywords: ["best", "editing", "shakes", "effects", "cc", "transitions", "text", "overlays"],
-        driveFolder: "https://drive.google.com/drive/folders/12Cf2bJhO1lAmtuQvU948ttRVwPHXEaOc?usp=sharing",
-        thumb: "best.jpg"
-      },
-      
-      {
-        id: 5,
-        title: "Alight Motion: Anitok + WIS Pack (shakes, cc, effects, text)",
-        keywords: ["anitok", "wis", "shakes", "cc", "effects", "text"],
-        driveFolder: "https://drive.google.com/drive/folders/1Ia1Qf9KuaHr96PllpXbkVah9_Jc_F_2W?usp=sharing",
-        thumb: "anitok.jpg"
-      },
-      {
-        id: 7,
-        title: "The BEST SHAKE PACK on Alight Motion (QR + XML + LINK)",
-        keywords: ["best", "shake", "qr", "xml", "link"],
-        driveFolder: "https://drive.google.com/drive/folders/1Dmd6mH96gZJAFACF4Ot5kv-LYALXAf2O?usp=sharing",
-        thumb: "bestshake.jpg"
-      },
-      {
-        id: 9,
-        title: "Alight Motion | Transition Pack [QR + XML]",
-        keywords: ["transition", "transitions", "qr", "xml"],
-        driveFolder: "https://drive.google.com/drive/folders/1RUGAj8ulXQHD879WVCKyjcDv_1q_Iv5m?usp=sharing",
-        thumb: "transition.jpg"
-      },
-      {
-        id: 10,
-        title: "The Best EFFECT PACK on Alight Motion [QR + XML]",
-        keywords: ["effect", "effects", "qr", "xml"],
-        driveFolder: "https://drive.google.com/drive/folders/1vVsKvtD4Wr4mob_2K59uAiG6sd4u6Lfp?usp=sharing",
-        thumb: "besteffect.jpg"
-      },
-      {
-        id: 11,
-        title: "Text Animation Pack Like After Effects in Alight Motion [QR + XML]",
-        keywords: ["text", "animation", "after effects", "ae", "qr", "xml"],
-        driveFolder: "https://drive.google.com/drive/folders/1LnGxQ25Dww_hWIXktPlHbA-Q57miaBwG?usp=sharing",
-        thumb: "textanimations.jpg"
-      },
-      {
-        id: 12,
-        title: "YOUTH SHAKE PACK on Alight Motion [QR + XML]",
-        keywords: ["youth", "shake", "qr", "xml"],
-        driveFolder: "https://drive.google.com/drive/folders/1--xg56nCHAdy6_K0hOiy3WfWVlEdWP5g?usp=sharing",
-        thumb: "youthshake.jpg"
-      },
-      {
-        id: 14,
-        title: "SPAM SHAKE PACK on Alight Motion [QR + XML]",
-        keywords: ["spam", "shake", "qr", "xml"],
-        driveFolder: "https://drive.google.com/drive/folders/1CE-W3iOgQQesD8DlpYXZlmv9uUciixC7?usp=sharing",
-        thumb: "spamshake.jpg"
-      },
-      {
-
-        id: 16,
-        title: "VSP PACK on Alight Motion (shakes ,effects, ccs)",
-        keywords: ["vsp", "shakes", "effects", "cc"],
-        driveFolder: "https://drive.google.com/drive/folders/16OWNnGvVAP9-sejXNBosX42X72Wsk_3p?usp=sharing",
-        thumb: "vsp.jpg"
-      },
-
-      {
-        id: 18,
-        title: "Alight Motion | Effect Pack",
-        keywords: ["effect", "effects"],
-        driveFolder: "https://drive.google.com/drive/folders/1EJlHYttt9GAZAetffx2cMcnKhCwP9uA2?usp=sharing",
-        thumb: "effect.jpg"
-      },
-      {
-        id: 19,
-        title: "Alight Motion | Text Effect Preset Pack (QR + XML)",
-        keywords: ["text", "effect", "preset", "qr", "xml"],
-        driveFolder: "https://drive.google.com/drive/folders/1GSY5JyNFAs3XToskPHHe0rUYH5YLzW1D?usp=sharing",
-        thumb: "texteffect.jpg"
-      },
-
-      {
-        id: 21,
-        title: "Text Shake Pack on Alight Motion [QR + XML]",
-        keywords: ["text", "shake", "qr", "xml"],
-        driveFolder: "https://drive.google.com/drive/folders/1DE_7bXtqUzNuGvNcvuCyPgrB3nBDpgdO?usp=sharing",
-        thumb: "textshake.jpg"
-      },
-      
-
-  
-      {
-        id: 23,
-        title: "Ghost Effect PACK on Alight Motion [QR + XML]",
-        keywords: ["ghost", "effect", "qr", "xml"],
-        driveFolder: "https://drive.google.com/drive/folders/1U1eurWUfsvWbSBFlA3XN9fUjp8MxeScj?usp=sharing",
-        thumb: "ghost.jpg"
-      },
-      {
-        id: 24,
-        title: "Alight Motion: XY Shake Pack [QR + XML + ALIGHT LINK]",
-        keywords: ["xy", "shake", "qr", "xml", "alight link"],
-        driveFolder: "https://drive.google.com/drive/folders/1dPLCu-pGqAVFuVqlIG1tZcJFLZkAW0M9?usp=sharing",
-        thumb: "xy.jpg"
-      },
-      {
-        id: 25,
-        title: "Alight Motion | Aggressive Shake Pack [QR + XML + LINK]",
-        keywords: ["aggressive", "shake", "qr", "xml", "link"],
-        driveFolder: "https://drive.google.com/drive/folders/1TLkFWNu9jsGxDIkf8bDl8OwdFUAHABge?usp=sharing",
-        thumb: "agressive.jpg"
-      },
-      // HIDDEN until each pack has its own Drive folder link.
-      // To show one: paste its link, then move it out of the /* */ and into the list.
-      /*
-      {
-        id: 6,
-        title: "TEXT ANIMATION PACK on Alight Motion [QR + XML]",
-        keywords: ["text", "animation", "qr", "xml"],
-        driveFolder: "PASTE_FOLDER_LINK_HERE",
-        thumb: "textanimation.jpg"
-      },
-      {
-        id: 13,
-        title: "VSP SHAKE PACK on Alight Motion [QR+XML]",
-        keywords: ["vsp", "shake", "qr", "xml"],
-        driveFolder: "PASTE_FOLDER_LINK_HERE",
-        thumb: "vspshake.jpg"
-      },
-      */
-    ];
-
-    // =========================
-    // RENDER + SEARCH (no need to edit)
-    // =========================
-    const grid = document.getElementById("packGrid");
-    const searchInput = document.getElementById("searchInput");
-    const clearBtn = document.getElementById("clearBtn");
-    const emptyState = document.getElementById("emptyState");
-    const countText = document.getElementById("countText");
-
-    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
-      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-    }[c]));
-
-    function card(pack) {
-      const searchBlob = (pack.title + " " + (pack.keywords || []).join(" ")).toLowerCase();
-      const folder = pack.driveFolder;
-
-      return `
-        <article class="card reveal" data-search="${esc(searchBlob)}">
-          <div class="card__tap">
-            <div class="card__imgWrap">
-              <img class="card__img" src="${esc(pack.thumb)}" alt="${esc(pack.title)} thumbnail" loading="lazy">
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">${esc(pack.title)}</h3>
-              <p class="card__sub">Contains: XML + QR</p>
-
-                <div class="card__actions">
-                  <a class="btn btn--primary" href="${esc(folder)}" target="_blank" rel="noopener">
-                    Open Pack (XML + QR)
-                  </a>
-                </div>
-
-            </div>
-          </div>
-        </article>
-      `;
-    }
-
-    function render(list) {
-      grid.innerHTML = list.map(card).join("");
-      countText.textContent = `${list.length} pack${list.length === 1 ? "" : "s"}`;
-      emptyState.hidden = list.length !== 0;
-      setupReveal();
-    }
-
-    function filter(q) {
-      const query = q.trim().toLowerCase();
-      if (!query) return PACKS;
-
-      return PACKS.filter(p => {
-        const blob = (p.title + " " + (p.keywords || []).join(" ")).toLowerCase();
-        return blob.includes(query);
-      });
-    }
-
-    searchInput.addEventListener("input", () => render(filter(searchInput.value)));
-    clearBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      searchInput.focus();
-      render(PACKS);
-    });
-
-    // =========================
-    // REVEAL ANIMATION (no need to edit)
-    // =========================
-    let obs = null;
-
-    function setupReveal() {
-      if (obs) obs.disconnect();
-
-      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (prefersReduced) {
-        document.querySelectorAll(".reveal").forEach(el => el.classList.add("is-visible"));
-        return;
-      }
-
-      obs = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-visible");
-            obs.unobserve(e.target);
-          }
-        }
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
-    }
-
-    render(PACKS);
-  </script>
 </body>
 </html>
-
-
-
