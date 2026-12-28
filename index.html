@@ -33,17 +33,20 @@
   </header>
 
   <main id="content">
-    <section class="intro intro--plain"><h1>Free Alight Motion packs</h1></section>
-    <section class="reel" id="reel" aria-label="All packs on a timeline" hidden>
-      <div class="view" id="view">
-        <img class="still" id="still" src="/scenes/aggressive-shake-s.webp" alt="" />
-        <canvas class="world" id="world" aria-hidden="true"></canvas>
-        <div class="grain" aria-hidden="true"></div>
+    <section class="view" id="view" aria-label="All packs">
+      <img class="still" id="still" src="/scenes/aggressive-shake-s.webp" alt="" />
+      <canvas class="world" id="world" aria-hidden="true"></canvas>
+      <div class="grain" aria-hidden="true"></div>
 
-        <div class="intro on" id="intro">
-          <p class="intro__title" aria-hidden="true">Free Alight Motion packs</p>
-          <p>17 packs, one timeline. Scroll to move through the edit.</p>
-        </div>
+      <div class="intro" id="intro">
+        <h1>Free Alight Motion packs</h1>
+        <p>All 17 are here. Pick one to see its presets.</p>
+        <label class="sr-only" for="find">Find a pack</label>
+        <input class="find" id="find" type="search" placeholder="Find a pack" autocomplete="off" />
+        <span class="none" id="none" role="status" hidden>No pack matches. Try a shorter word.</span>
+      </div>
+      <div class="wall" id="wallgrid"></div>
+      <div class="screen" id="screen"></div>
 
         <div class="hud" id="hud">
           <div class="hud__say" aria-live="polite">
@@ -54,7 +57,6 @@
           <div class="actions">
             <a class="btn btn--files" id="files" href="https://drive.google.com/drive/folders/1TLkFWNu9jsGxDIkf8bDl8OwdFUAHABge" target="_blank" rel="noopener">Get the files</a>
             <a class="btn btn--line" id="video" href="https://www.youtube.com/watch?v=bmxd0qR3b5M" target="_blank" rel="noopener">Watch the video</a>
-            <button class="btn btn--line again" id="again" type="button" aria-label="Play the effect again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 6.6 4.7l-1.9.7A5 5 0 1 1 10 5v3l5-4-5-4z" /></svg></button>
           </div>
         </div>
 
@@ -65,23 +67,18 @@
             <button class="tool tool--icon" id="play" type="button" aria-label="Play all packs"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="icon" d="M5 3L18 10L5 17Z" /></svg></button>
             <button class="tool tool--icon" id="next" type="button" aria-label="Next pack"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3V17L14 10ZM14 3H16V17H14Z" /></svg></button>
             <span class="time" id="time" aria-hidden="true">00:00:00:00</span>
-            <label class="sr-only" for="find">Find a pack</label>
-            <input class="find" id="find" type="search" placeholder="Find a pack" autocomplete="off" />
-            <span class="none" id="none" role="status" hidden>No pack matches</span>
           </div>
           <div class="tracks">
             <div class="names" id="tracknames" aria-hidden="true"></div>
-            <div class="strip" id="strip"></div>
-            <div class="head" aria-hidden="true"></div>
+            <div class="lane"><div class="strip" id="strip"></div><div class="head" id="head" aria-hidden="true"></div></div>
           </div>
         </div>
-      </div>
     </section>
 
     <div class="paper">
       <section aria-labelledby="packs">
         <h2 id="packs">What is in each pack</h2>
-        <p class="note">The pictures and the moves show the kind of effect. The videos show the real packs.</p>
+        <p class="note">The pictures show the kind of effect. Open a pack to see the real presets.</p>
         <!-- To add a pack: copy one <article>. Change the id, name, text and both links.
              data-kind is the track: shake, text, effect, move or mix. data-fx is the effect: see FX in timeline.js.
              The pictures are /scenes/<id>.webp, <id>-s.webp and <id>-z.webp. No picture yet? Borrow one with data-scene="ghost-effect". -->
