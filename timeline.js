@@ -298,6 +298,7 @@
   }
 
   function size() {
+    if (!view.clientHeight) return;
     W = view.clientWidth; H = view.clientHeight; portrait = W < 760;
     step = Math.round(H * (portrait ? 0.55 : 0.7));
     reel.style.height = H + step * (N + 0.4) + "px";
